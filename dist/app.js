@@ -289,7 +289,7 @@ function saveBlob(blob,name){
  setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function download(rec){
- saveBlob(exportBook(rec),'安装成本-'+rec.date+'.xlsx');
+ saveBlob(exportBook(rec),'早会记录安装成本-'+rec.date+'.xlsx');
 }
 async function start(){
  $('new').disabled=true;

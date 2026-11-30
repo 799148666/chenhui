@@ -32,7 +32,7 @@ async function batchArchive(items){
  const entries=[];
  for(const record of items){
   const num=counts[record.date]=(counts[record.date]||0)+1;
-  const name='安装成本-'+record.date+(num>1?'-'+num:'')+'.xlsx';
+  const name='早会记录安装成本-'+record.date+(num>1?'-'+num:'')+'.xlsx';
   entries.push([name,new Uint8Array(await exportBook(record).arrayBuffer())]);
  }
  return zip(Object.fromEntries(entries),'application/zip');
@@ -60,7 +60,7 @@ $('batchDownload').onclick=async()=>{
   if(fresh.status!==200)throw Error(fresh.error||'读取失败');
   const items=batchMatches(fresh.records,first,last);
   if(!items.length)throw Error('这个日期范围没有早会记录');
-  saveBlob(await batchArchive(items),'安装成本-'+first+'_'+last+'.zip');
+  saveBlob(await batchArchive(items),'早会记录安装成本-'+first+'_'+last+'.zip');
   $('batchStatus').textContent='已导出 '+items.length+' 条早会记录';
  }catch(error){$('batchStatus').textContent=error.message}
  finally{$('batchDownload').disabled=false}
